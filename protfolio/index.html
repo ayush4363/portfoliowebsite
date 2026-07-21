@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>Ayush Upadhyay | AI & ML Engineer & Full Stack Developer</title>
+  <meta name="description" content="Portfolio of Ayush Upadhyay, an AI & ML Engineer and Full Stack Developer building premium AI products and modern web systems. B.E. in AI & ML.">
+  <meta name="keywords" content="Ayush Upadhyay, AI Engineer, ML Engineer, Full Stack Developer, Portfolio, Apple Developer, OpenAI Developer, Google AI, Web Developer">
+  <meta name="author" content="Ayush Upadhyay">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ayushupadhyay.com/">
+  <meta property="og:title" content="Ayush Upadhyay | AI & ML Engineer & Full Stack Developer">
+  <meta property="og:description" content="Portfolio of Ayush Upadhyay, an AI & ML Engineer and Full Stack Developer building premium AI products and modern web systems.">
+  <meta property="og:image" content="assets/profile.jpg">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://ayushupadhyay.com/">
+  <meta property="twitter:title" content="Ayush Upadhyay | AI & ML Engineer & Full Stack Developer">
+  <meta property="twitter:description" content="Portfolio of Ayush Upadhyay, an AI & ML Engineer and Full Stack Developer building premium AI products.">
+  <meta property="twitter:image" content="assets/profile.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Lucide Icons CDN (Apple/Stripe inspired icons) -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+  <!-- Noise Texture Background -->
+  <div class="noise-overlay"></div>
+
+  <!-- Custom Cursor -->
+  <div class="custom-cursor" id="cursor"></div>
+  <div class="custom-cursor-glow" id="cursor-glow"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar" id="progress-bar"></div>
+  </div>
+
+  <!-- Interactive Particles Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Page Loader -->
+  <div class="page-loader" id="loader">
+    <div class="loader-content">
+      <div class="loader-logo">AYUSH</div>
+      <div class="loader-bar-bg">
+        <div class="loader-bar" id="loader-bar"></div>
+      </div>
+      <div class="loader-percentage" id="loader-perc">0%</div>
+    </div>
+  </div>
+
+  <!-- Transparent Glass Navbar -->
+  <header class="navbar" id="navbar">
+    <a href="#home" class="nav-logo hover-trigger">
+      <span class="AYUSH">AYUSH</span>
+    </a>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="#home" class="nav-link hover-trigger active">Home</a></li>
+        <li><a href="#about" class="nav-link hover-trigger">About</a></li>
+        <li><a href="#skills" class="nav-link hover-trigger">Skills</a></li>
+        <li><a href="#projects" class="nav-link hover-trigger">Projects</a></li>
+        <li><a href="#timeline" class="nav-link hover-trigger">Experience</a></li>
+        <li><a href="#achievements" class="nav-link hover-trigger">Achievements</a></li>
+        <li><a href="#services" class="nav-link hover-trigger">Services</a></li>
+        <li><a href="#contact" class="nav-link hover-trigger">Contact</a></li>
+        <li><a href="assets/resume.pdf" class="nav-link hover-trigger" download>Resume</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle-btn hover-trigger" id="theme-toggle" aria-label="Toggle Light/Dark Theme">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <a href="#contact" class="nav-cta-btn hover-trigger">Hire Me</a>
+    </div>
+    
+    <!-- Mobile Hamburger Toggle -->
+    <button class="mobile-hamburger" id="mobile-toggle" aria-label="Open Navigation Menu">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+  </header>
+
+  <!-- Mobile Dropdown Navigation Menu -->
+  <ul class="mobile-nav" id="mobile-nav">
+    <li><a href="#home" class="mobile-nav-link">Home</a></li>
+    <li><a href="#about" class="mobile-nav-link">About</a></li>
+    <li><a href="#skills" class="mobile-nav-link">Skills</a></li>
+    <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
+    <li><a href="#timeline" class="mobile-nav-link">Experience</a></li>
+    <li><a href="#achievements" class="mobile-nav-link">Achievements</a></li>
+    <li><a href="#services" class="mobile-nav-link">Services</a></li>
+    <li><a href="#blog" class="mobile-nav-link">Blog</a></li>
+    <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+    <li><a href="assets/resume.pdf" class="mobile-nav-link" download>Resume</a></li>
+  </ul>
+
+  <!-- Main Content Wrapper -->
+  <main>
+
+    <!-- 1. HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="hero-subtitle gsap-reveal">Welcome to my universe</div>
+        <h1 class="hero-title-name gsap-reveal">
+          <span class="gradient-text">AYUSH</span><br>
+          <span class="gradient-accent-text">UPADHYAY</span>
+        </h1>
+        <div class="hero-typing-wrap gsap-reveal">
+          <span>I am a&nbsp;</span>
+          <span id="typing-text"></span>
+          <span class="typing-cursor"></span>
+        </div>
+        <p class="hero-desc gsap-reveal">
+          Building AI products that solve real-world problems. Specialized in deploying deep learning models, training neural architectures, and shipping highly responsive full-stack applications.
+        </p>
+        <div class="hero-actions gsap-reveal">
+          <a href="#projects" class="btn-primary hover-trigger">
+            <span>View Projects</span>
+            <i data-lucide="arrow-right" class="btn-icon"></i>
+          </a>
+          <a href="assets/resume.pdf" class="btn-secondary hover-trigger" download>
+            <span>Download Resume</span>
+            <i data-lucide="download" class="btn-icon"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Profile Image Area with 3D Tilt Frame -->
+      <div class="hero-image-area gsap-reveal">
+        <div class="profile-frame-wrap" id="profile-wrap">
+          <div class="profile-glow-back"></div>
+          
+          <!-- Floating badges on hero image -->
+          <div class="floating-badge badge-1">
+            <i data-lucide="award"></i>
+            <span>AI Engineer</span>
+          </div>
+          <div class="floating-badge badge-2">
+            <i data-lucide="code-2"></i>
+            <span>Full Stack</span>
+          </div>
+
+          <div class="profile-frame">
+            <div class="profile-img-container">
+              <img src="assets/profile.jpg" alt="Ayush Upadhyay - AI & ML Engineer" class="profile-img">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT SECTION -->
+    <section class="about" id="about">
+      <div class="section-header">
+        <span class="section-label gsap-reveal">01 / Introduction</span>
+        <h2 class="section-title gradient-text gsap-reveal">Synthesizing AI Intelligence & Full Stack Engineering</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text gsap-reveal">
+          <p>
+            I am a student researcher and developer pursuing a **B.E. in Artificial Intelligence & Machine Learning**. My passion lies at the intersection of deep neural networks, computer vision, and scalable backend services.
+          </p>
+          <p>
+            I architect pipelines for training models in <strong>TensorFlow</strong> and <strong>PyTorch</strong>, while implementing high-performance systems with <strong>Node.js</strong> and <strong>Next.js</strong>. I thrive on creative problem solving, entrepreneurship, and bringing complex ideas into functional products.
+          </p>
+          <div class="about-highlight-box">
+            <h4><i data-lucide="sparkles" style="color: var(--accent-cyan); display: inline-block; vertical-align: text-bottom; margin-right: 8px;"></i>Core Directives</h4>
+            <p>Deploy AI/ML models that do not just remain inside Jupyter notebooks, but interact with thousands of active users through robust, beautifully designed interfaces.</p>
+          </div>
+        </div>
+
+        <!-- Animated Stats Counter Cards -->
+        <div class="stats-grid gsap-reveal">
+          <div class="stat-card glass-card hover-trigger">
+            <div class="stat-number" data-count="15">0</div>
+            <div class="stat-label">Projects Completed</div>
+          </div>
+          <div class="stat-card glass-card hover-trigger">
+            <div class="stat-number" data-count="20">0</div>
+            <div class="stat-label">Technologies Mastered</div>
+          </div>
+          <div class="stat-card glass-card hover-trigger">
+            <div class="stat-number" data-count="5">0</div>
+            <div class="stat-label">Hackathons Won</div>
+          </div>
+          <div class="stat-card glass-card hover-trigger">
+            <div class="stat-number" data-count="2500">0</div>
+            <div class="stat-label">Coding Hours</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SKILLS SECTION -->
+    <section class="skills" id="skills">
+      <div class="section-header">
+        <span class="section-label gsap-reveal">02 / Competencies</span>
+        <h2 class="section-title gradient-text gsap-reveal">Technical Arsenal & Toolkit</h2>
+      </div>
+
+      <div class="skills-grid">
+        
+        <!-- Skill Category 1: Machine Learning -->
+        <div class="skills-category-card glass-card gsap-reveal hover-trigger">
+          <h3 class="skills-category-title">
+            <i data-lucide="brain-circuit"></i>
+            <span>Machine Learning</span>
+          </h3>
+          <div class="skills-list">
+            
+            <div class="skill-item">
+              <div class="skill-info">
+                <span class="skill-name">TensorFlow</span>
+                <span class="skill-detail">Deep Neural Networks & CNNs</span>
+              </div>
+              <div class="skill-progress-wrap">
+                <svg>
+                  <circle class="progress-bg" cx="25" cy="25" r="20"></circle>
+                  <circle class="progress-bar-svg" cx="25" cy="25" r="20" data-pct="85"></circle>
+                </svg>
+                <span class="skill-percentage">85%</span>
+              </div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-info">
+                <span class="skill-name">OpenCV</span>
+                <span class="skill-detail">Computer Vision & Processing</span>
+              </div>
+              <div class="skill-progress-wrap">
+                <svg>
+                  <circle class="progress-bg" cx="25" cy="25" r="20"></circle>
+                  <circle class="progress-bar-svg" cx="25" cy="25" r="20" data-pct="90"></circle>
+                </svg>
+                <span class="skill-percentage">90%</span>
+              </div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-info">
+                <span class="skill-name">NumPy & Pandas</span>
+                <span class="skill-detail">Data Analytics & Structures</span>
+              </div>
+              <div class="skill-progress-wrap">
+                <svg>
+                  <circle class="progress-bg" cx="25" cy="25" r="20"></circle>
+                  <circle class="progress-bar-svg" cx="25" cy="25" r="20" data-pct="95"></circle>
+                </svg>
+                <span class="skill-percentage">95%</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Skill Category 2: Frontend Engineering -->
+        <div class="skills-category-card glass-card gsap-reveal hover-trigger">
+          <h3 class="skills-category-title">
+            <i data-lucide="layout"></i>
+            <span>Frontend Dev</span>
+          </h3>
+          <div class="skills-list">
+            
+            <div class="skill-item">
+              <div class="skill-info">
+                <span class="skill-name">Next.js & React</span>
+                <span class="skill-detail">Server components, SSR & SPAs</span>
+              </div>
+              <div class="skill-progress-wrap">
+                <svg>
+                  <circle class="progress-bg" cx="25" cy="25" r="20"></circle>
+                  <circle class="progress-bar-svg" cx="25" cy="25" r="20" data-pct="90"></circle>
+                </svg>
+                <span class="skill-percentage">90%</span>
+              </div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-info">
+                <span class="skill-name">JavaScript & TS</span>
+                <span class="skill-detail">ES6+, Asynchronous, Static Types</span>
+              </div>
+              <div class="skill-progress-wrap">
+                <svg>
+                  <circle class="progress-bg" cx="25" cy="25" r="20"></circle>
+                  <circle class="progress-bar-svg" cx="25" cy="25" r="20" data-pct="92"></circle>
+                </svg>
+                <span class="skill-percentage">92%</span>
+              </div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-info">
+                <span class="skill-name">HTML, CSS & Tailwind</span>
+                <span class="skill-detail">Responsive & Premium Styling</span>
+              </div>
+              <div class="skill-progress-wrap">
+                <svg>
+                  <circle class="progress-bg" cx="25" cy="25" r="20"></circle>
+                  <circle class="progress-bar-svg" cx="25" cy="25" r="20" data-pct="95"></circle>
+                </svg>
+                <span class="skill-percentage">95%</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Skill Category 3: Backend & Systems -->
+        <div class="skills-category-card glass-card gsap-reveal hover-trigger">
+          <h3 class="skills-category-title">
+            <i data-lucide="terminal"></i>
+            <span>Backend & Systems</span>
+          </h3>
+          <div class="skills-list">
+            
+            <div class="skill-item">
+              <div class="skill-info">
+                <span class="skill-name">Node.js & Express</span>
+                <span class="skill-detail">Microservices & REST APIs</span>
+              </div>
+              <div class="skill-progress-wrap">
+                <svg>
+                  <circle class="progress-bg" cx="25" cy="25" r="20"></circle>
+                  <circle class="progress-bar-svg" cx="25" cy="25" r="20" data-pct="88"></circle>
+                </svg>
+                <span class="skill-percentage">88%</span>
+              </div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-info">
+                <span class="skill-name">MongoDB & Firebase</span>
+                <span class="skill-detail">NoSQL, Transactions, Realtime db</span>
+              </div>
+              <div class="skill-progress-wrap">
+                <svg>
+                  <circle class="progress-bg" cx="25" cy="25" r="20"></circle>
+                  <circle class="progress-bar-svg" cx="25" cy="25" r="20" data-pct="85"></circle>
+                </svg>
+                <span class="skill-percentage">85%</span>
+              </div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-info">
+                <span class="skill-name">Python & C++</span>
+                <span class="skill-detail">Data Structures & Core logic</span>
+              </div>
+              <div class="skill-progress-wrap">
+                <svg>
+                  <circle class="progress-bg" cx="25" cy="25" r="20"></circle>
+                  <circle class="progress-bar-svg" cx="25" cy="25" r="20" data-pct="90"></circle>
+                </svg>
+                <span class="skill-percentage">90%</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. FEATURED PROJECT SHOWCASE (Apple-Style) -->
+    <section class="featured-project-section" id="featured-project">
+      <div class="featured-wrap">
+        <div class="featured-header">
+          <div class="featured-badge gsap-reveal">Featured System</div>
+          <h2 class="featured-title gradient-accent-text gsap-reveal">Healthcare Emergency Platform</h2>
+          <p class="featured-lead gsap-reveal">An Apple-inspired health responsive network bridging critical emergency services, hospitals, doctors, and real-time trackers together.</p>
+        </div>
+
+        <!-- Horizontal browser mockup showcase -->
+        <div class="showcase-display gsap-reveal hover-trigger" id="featured-display">
+          <div class="showcase-mockup-frame">
+            <img src="assets/healthcare_mockup.jpg" alt="Healthcare Emergency Platform Dashboard Screenshot">
+          </div>
+        </div>
+
+        <div class="featured-features-grid">
+          
+          <div class="feature-show-card glass-card gsap-reveal hover-trigger">
+            <div class="feature-show-icon"><i data-lucide="map-pin"></i></div>
+            <h3 class="feature-show-title">Live GPS Tracker</h3>
+            <p class="feature-show-desc">Continuous real-time tracking of active ambulances with routing algorithms to optimize time during traffic spikes.</p>
+          </div>
+
+          <div class="feature-show-card glass-card gsap-reveal hover-trigger">
+            <div class="feature-show-icon"><i data-lucide="activity"></i></div>
+            <h3 class="feature-show-title">ICU & Bed Allocator</h3>
+            <p class="feature-show-desc">Instant synchronization of occupied and free ICU beds across regional clinics, eliminating transfer delays.</p>
+          </div>
+
+          <div class="feature-show-card glass-card gsap-reveal hover-trigger">
+            <div class="feature-show-icon"><i data-lucide="droplet"></i></div>
+            <h3 class="feature-show-title">Blood Inventory Control</h3>
+            <p class="feature-show-desc">Automatic triggers for blood group reserves when supplies drop beneath critical health parameters.</p>
+          </div>
+
+          <div class="feature-show-card glass-card gsap-reveal hover-trigger">
+            <div class="feature-show-icon"><i data-lucide="user-check"></i></div>
+            <h3 class="feature-show-title">Doctor Rotations</h3>
+            <p class="feature-show-desc">Dynamic roster check for doctors on emergency shifts, linking paging requests to their active terminals.</p>
+          </div>
+
+          <div class="feature-show-card glass-card gsap-reveal hover-trigger">
+            <div class="feature-show-icon"><i data-lucide="shield-alert"></i></div>
+            <h3 class="feature-show-title">Emergency SOS Triaging</h3>
+            <p class="feature-show-desc">A prominent panic action workflow alerting immediate responders with medical profiles and geolocation data.</p>
+          </div>
+
+          <div class="feature-show-card glass-card gsap-reveal hover-trigger">
+            <div class="feature-show-icon"><i data-lucide="monitor"></i></div>
+            <h3 class="feature-show-title">Clinician Dashboard</h3>
+            <p class="feature-show-desc">Full-scale admin dashboard mapping patients, triage logs, doctor timetables, and resource configurations.</p>
+          </div>
+
+        </div>
+
+        <div class="featured-action-wrap gsap-reveal">
+          <a href="#projects" class="btn-primary hover-trigger">
+            <span>Explore All Projects</span>
+            <i data-lucide="layers"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PROJECTS SECTION -->
+    <section class="projects" id="projects">
+      <div class="section-header">
+        <span class="section-label gsap-reveal">03 / Works</span>
+        <h2 class="section-title gradient-text gsap-reveal">Selected Projects & Systems</h2>
+      </div>
+
+      <!-- Filters & Search Controls -->
+      <div class="projects-controls gsap-reveal">
+        <div class="projects-search-wrap hover-trigger">
+          <i data-lucide="search" class="projects-search-icon"></i>
+          <input type="text" id="project-search" class="projects-search-input" placeholder="Search systems or skills...">
+        </div>
+        
+        <div class="projects-filters">
+          <button class="filter-btn hover-trigger active" data-filter="all">All</button>
+          <button class="filter-btn hover-trigger" data-filter="ai-ml">AI & ML</button>
+          <button class="filter-btn hover-trigger" data-filter="full-stack">Full Stack</button>
+          <button class="filter-btn hover-trigger" data-filter="interactive">Interactive</button>
+        </div>
+      </div>
+
+      <!-- Projects Cards Grid -->
+      <div class="projects-grid">
+        
+        <!-- Project 1: Movie Streaming Website -->
+        <div class="project-card glass-card gsap-reveal hover-trigger" data-category="full-stack" data-tech="javascript,css,html">
+          <div class="project-img-box">
+            <img src="assets/movies_mockup.jpg" alt="Movie Streaming Platform UI Mockup" class="project-img">
+          </div>
+          <div class="project-info-box">
+            <div class="project-category">Full Stack</div>
+            <h3 class="project-title">Movie Streaming Website</h3>
+            <p class="project-desc">A highly scalable movie database catalog featuring custom ambient glowing backdrop filters, responsive card sliders, and clean search parameters.</p>
+            <div class="project-tech-tags">
+              <span class="tech-tag">HTML</span>
+              <span class="tech-tag">CSS</span>
+              <span class="tech-tag">JavaScript</span>
+            </div>
+            <div class="project-actions">
+              <a href="#" class="project-btn btn-github hover-trigger" data-modal="movie-streaming">Details</a>
+              <a href="https://github.com/ayush2861" class="project-btn btn-live hover-trigger" target="_blank"><i data-lucide="external-link" style="width: 14px; vertical-align: middle;"></i> Live Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: Healthcare Emergency Platform -->
+        <div class="project-card glass-card gsap-reveal hover-trigger" data-category="full-stack" data-tech="node.js,mongodb,express">
+          <div class="project-img-box">
+            <img src="assets/healthcare_mockup.jpg" alt="Healthcare Emergency Platform UI Mockup" class="project-img">
+          </div>
+          <div class="project-info-box">
+            <div class="project-category">Full Stack</div>
+            <h3 class="project-title">Healthcare Emergency Platform</h3>
+            <p class="project-desc">Real-time emergency system syncing hospitals, blood reserves, beds, ambulance tracking systems, and SOS workflows.</p>
+            <div class="project-tech-tags">
+              <span class="tech-tag">Node.js</span>
+              <span class="tech-tag">MongoDB</span>
+              <span class="tech-tag">Express</span>
+            </div>
+            <div class="project-actions">
+              <a href="#" class="project-btn btn-github hover-trigger" data-modal="healthcare-emergency">Details</a>
+              <a href="https://github.com/ayush2861" class="project-btn btn-live hover-trigger" target="_blank"><i data-lucide="external-link" style="width: 14px; vertical-align: middle;"></i> Live Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3: News Website -->
+        <div class="project-card glass-card gsap-reveal hover-trigger" data-category="full-stack" data-tech="javascript,html,css">
+          <div class="project-img-box">
+            <img src="assets/news_mockup.jpg" alt="News Website UI Mockup" class="project-img">
+          </div>
+          <div class="project-info-box">
+            <div class="project-category">Full Stack</div>
+            <h3 class="project-title">Synapse News Platform</h3>
+            <p class="project-desc">A premium news grid featuring category channels, bookmarking tools, infinite scroll features, and clean layouts matching modern tech news media.</p>
+            <div class="project-tech-tags">
+              <span class="tech-tag">HTML</span>
+              <span class="tech-tag">CSS</span>
+              <span class="tech-tag">JS</span>
+            </div>
+            <div class="project-actions">
+              <a href="#" class="project-btn btn-github hover-trigger" data-modal="news-synapse">Details</a>
+              <a href="https://github.com/ayush2861" class="project-btn btn-live hover-trigger" target="_blank"><i data-lucide="external-link" style="width: 14px; vertical-align: middle;"></i> Live Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4: Todo App -->
+        <div class="project-card glass-card gsap-reveal hover-trigger" data-category="interactive" data-tech="javascript,css,html">
+          <div class="project-img-box">
+            <div style="width:100%; height:100%; background: linear-gradient(135deg, #13151a 0%, #1e293b 100%); display:flex; justify-content:center; align-items:center;">
+              <i data-lucide="check-square" style="width: 60px; height: 60px; color: var(--accent-cyan); opacity: 0.8;"></i>
+            </div>
+          </div>
+          <div class="project-info-box">
+            <div class="project-category">Interactive</div>
+            <h3 class="project-title">Minimal Todo App</h3>
+            <p class="project-desc">A sleek, dark glassmorphic checklist featuring interactive progress trackers, category filters, and persistent local storage configurations.</p>
+            <div class="project-tech-tags">
+              <span class="tech-tag">HTML5</span>
+              <span class="tech-tag">CSS3</span>
+              <span class="tech-tag">JS ES6</span>
+            </div>
+            <div class="project-actions">
+              <a href="#" class="project-btn btn-github hover-trigger" data-modal="todo-app">Details</a>
+              <a href="https://github.com/ayush2861" class="project-btn btn-live hover-trigger" target="_blank"><i data-lucide="external-link" style="width: 14px; vertical-align: middle;"></i> Live Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 5: Tic Tac Toe -->
+        <div class="project-card glass-card gsap-reveal hover-trigger" data-category="interactive" data-tech="javascript,css,html">
+          <div class="project-img-box">
+            <div style="width:100%; height:100%; background: linear-gradient(135deg, #13151a 0%, #0f172a 100%); display:flex; justify-content:center; align-items:center;">
+              <i data-lucide="gamepad-2" style="width: 60px; height: 60px; color: var(--accent-purple); opacity: 0.8;"></i>
+            </div>
+          </div>
+          <div class="project-info-box">
+            <div class="project-category">Interactive</div>
+            <h3 class="project-title">Tic Tac Toe (AI Engine)</h3>
+            <p class="project-desc">Classic puzzle game featuring an unbeatable Minimax algorithm computer player, glowing grid animations, and score tallying trackers.</p>
+            <div class="project-tech-tags">
+              <span class="tech-tag">JS</span>
+              <span class="tech-tag">CSS Variables</span>
+              <span class="tech-tag">Canvas</span>
+            </div>
+            <div class="project-actions">
+              <a href="#" class="project-btn btn-github hover-trigger" data-modal="tictactoe">Details</a>
+              <a href="https://github.com/ayush2861" class="project-btn btn-live hover-trigger" target="_blank"><i data-lucide="external-link" style="width: 14px; vertical-align: middle;"></i> Live Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 6: Wikipedia Clone -->
+        <div class="project-card glass-card gsap-reveal hover-trigger" data-category="interactive" data-tech="html,css,javascript">
+          <div class="project-img-box">
+            <div style="width:100%; height:100%; background: linear-gradient(135deg, #13151a 0%, #311b92 100%); display:flex; justify-content:center; align-items:center;">
+              <i data-lucide="globe" style="width: 60px; height: 60px; color: var(--accent-pink); opacity: 0.8;"></i>
+            </div>
+          </div>
+          <div class="project-info-box">
+            <div class="project-category">Interactive</div>
+            <h3 class="project-title">Wikipedia Portal Clone</h3>
+            <p class="project-desc">A redesign of Wikipedia's landing experience utilizing a clean layout search utility and an integrated MediaWiki API search auto-complete preview.</p>
+            <div class="project-tech-tags">
+              <span class="tech-tag">HTML</span>
+              <span class="tech-tag">CSS Grid</span>
+              <span class="tech-tag">REST API</span>
+            </div>
+            <div class="project-actions">
+              <a href="#" class="project-btn btn-github hover-trigger" data-modal="wikiclone">Details</a>
+              <a href="https://github.com/ayush2861" class="project-btn btn-live hover-trigger" target="_blank"><i data-lucide="external-link" style="width: 14px; vertical-align: middle;"></i> Live Code</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. TIMELINE SECTION (Education & Goals) -->
+    <section class="timeline" id="timeline">
+      <div class="section-header">
+        <span class="section-label gsap-reveal">04 / Journey</span>
+        <h2 class="section-title gradient-text gsap-reveal">Milestones & Goals</h2>
+      </div>
+
+      <div class="timeline-container">
+        <!-- Connecting Vertical Line -->
+        <div class="timeline-line" id="timeline-scroll-line"></div>
+
+        <!-- Timeline Item 1 -->
+        <div class="timeline-item gsap-reveal">
+          <div class="timeline-node"></div>
+          <div class="timeline-card glass-card hover-trigger">
+            <div class="timeline-date">2023 - Present</div>
+            <h3 class="timeline-card-title">Bachelor of Engineering</h3>
+            <div class="timeline-subtitle">Artificial Intelligence & Machine Learning</div>
+            <p>Developing deep core foundations in neural network structures, optimization math, convolutional imaging architectures, and standard backend software design systems.</p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 2 -->
+        <div class="timeline-item gsap-reveal">
+          <div class="timeline-node"></div>
+          <div class="timeline-card glass-card hover-trigger">
+            <div class="timeline-date">Mid 2024</div>
+            <h3 class="timeline-card-title">Full Stack Convergence</h3>
+            <div class="timeline-subtitle">Independent Systems Development</div>
+            <p>Integrating complex machine learning algorithms into web client interfaces. Built high-performance, asynchronous REST APIs in Node.js and MongoDB clusters.</p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 3 -->
+        <div class="timeline-item gsap-reveal">
+          <div class="timeline-node"></div>
+          <div class="timeline-card glass-card hover-trigger">
+            <div class="timeline-date">Early 2025</div>
+            <h3 class="timeline-card-title">Ideathons & Solutions</h3>
+            <div class="timeline-subtitle">Hackathon & Entrepreneurship Focus</div>
+            <p>Participating in regional competitions, designing SOS Healthcare concepts, and creating functional software answers to actual community problems.</p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 4 -->
+        <div class="timeline-item gsap-reveal">
+          <div class="timeline-node"></div>
+          <div class="timeline-card glass-card hover-trigger">
+            <div class="timeline-date">Future Vision</div>
+            <h3 class="timeline-card-title">Core AI Research & Products</h3>
+            <div class="timeline-subtitle">Research Laboratories / AI Startups</div>
+            <p>Deepening knowledge in large language modeling systems, agent frameworks, scaling GPU workloads, and building startups that democratize AI access.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 7. ACHIEVEMENTS SECTION -->
+    <section class="achievements" id="achievements">
+      <div class="section-header">
+        <span class="section-label gsap-reveal">05 / Accolades</span>
+        <h2 class="section-title gradient-text gsap-reveal">Recognitions & Awards</h2>
+      </div>
+
+      <div class="achievements-grid">
+        
+        <div class="achievement-card glass-card gsap-reveal hover-trigger">
+          <div class="achievement-badge-container">
+            <span>🏆</span>
+          </div>
+          <h3 class="achievement-title">Ideathon Winner</h3>
+          <p class="achievement-desc">Awarded first prize for the conceptualization and dashboard mockup design of our Healthcare SOS Emergency Platform.</p>
+        </div>
+
+        <div class="achievement-card glass-card gsap-reveal hover-trigger">
+          <div class="achievement-badge-container">
+            <span>🥇</span>
+          </div>
+          <h3 class="achievement-title">Best All Rounder</h3>
+          <p class="achievement-desc">Recognized for academic excellence, active development participation, and leadership inside campus initiatives.</p>
+        </div>
+
+        <div class="achievement-card glass-card gsap-reveal hover-trigger">
+          <div class="achievement-badge-container">
+            <span>🏏</span>
+          </div>
+          <h3 class="achievement-title">Best Batsman</h3>
+          <p class="achievement-desc">Awarded top run-scorer in collegiate sports championships, proving balance, focus, and drive under pressure.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 8. SERVICES SECTION -->
+    <section class="services" id="services">
+      <div class="section-header">
+        <span class="section-label gsap-reveal">06 / Offerings</span>
+        <h2 class="section-title gradient-text gsap-reveal">Services & Domains</h2>
+      </div>
+
+      <div class="services-grid">
+        
+        <div class="service-card glass-card gsap-reveal hover-trigger">
+          <div class="service-icon"><i data-lucide="brain"></i></div>
+          <h3 class="service-title">AI Solutions</h3>
+          <p class="service-desc">Integration of predictive analytics, automated computer vision models, NLP tools, and specialized agents into operational products.</p>
+        </div>
+
+        <div class="service-card glass-card gsap-reveal hover-trigger">
+          <div class="service-icon"><i data-lucide="laptop"></i></div>
+          <h3 class="service-title">Web Development</h3>
+          <p class="service-desc">Sleek, responsive client interfaces designed with extreme care, structural layouts, and high-performance loading parameters.</p>
+        </div>
+
+        <div class="service-card glass-card gsap-reveal hover-trigger">
+          <div class="service-icon"><i data-lucide="database"></i></div>
+          <h3 class="service-title">Full Stack Apps</h3>
+          <p class="service-desc">Complete systems incorporating server controllers, REST routers, database management, validation middlewares, and dashboards.</p>
+        </div>
+
+        <div class="service-card glass-card gsap-reveal hover-trigger">
+          <div class="service-icon"><i data-lucide="cog"></i></div>
+          <h3 class="service-title">Workflow Automation</h3>
+          <p class="service-desc">Optimizing business processes by introducing trigger pipelines, automated data scrapers, and communication integrations.</p>
+        </div>
+
+        <div class="service-card glass-card gsap-reveal hover-trigger">
+          <div class="service-icon"><i data-lucide="git-pull-request"></i></div>
+          <h3 class="service-title">API Integration</h3>
+          <p class="service-desc">Connecting external APIs (payment processors, maps, database sync structures, authentication gateways) with clean, modular routing handlers.</p>
+        </div>
+
+        <div class="service-card glass-card gsap-reveal hover-trigger">
+          <div class="service-icon"><i data-lucide="palette"></i></div>
+          <h3 class="service-title">Modern UI Design</h3>
+          <p class="service-desc">Crafting premium, visual prototypes and final frontends featuring sleek layouts, dark theme glassmorphism, and responsive styling.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 9. TESTIMONIALS SECTION -->
+    <section class="testimonials" id="testimonials">
+      <div class="section-header">
+        <span class="section-label gsap-reveal">07 / Validation</span>
+        <h2 class="section-title gradient-text gsap-reveal">Peer Recommendations</h2>
+      </div>
+
+      <div class="testimonials-carousel-wrap gsap-reveal">
+        <div class="testimonials-track" id="testimonial-track">
+          
+          <div class="testimonial-card glass-card">
+            <p class="testimonial-quote">"Ayush stands out for his remarkable combination of deep learning knowledge and practical frontend development. He built our hospital SOS prototype's entire dashboard in record time."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">JD</div>
+              <div class="testimonial-author-info">
+                <h5>J. Deshmukh</h5>
+                <p>Hackathon Coordinator & Research Mentor</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card glass-card">
+            <p class="testimonial-quote">"Working with Ayush on full-stack projects is exceptionally smooth. His APIs are logical, clean, well-documented, and he has a distinct aesthetic sense for Apple-style typography."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">AS</div>
+              <div class="testimonial-author-info">
+                <h5>A. Sharma</h5>
+                <p>Lead Developer, Synapse Hackers</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card glass-card">
+            <p class="testimonial-quote">"Ayush's attention to detail on user experiences, page performance, and custom animation design makes him a top-tier engineer. He operates at the level of developers from major firms."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">RK</div>
+              <div class="testimonial-author-info">
+                <h5>R. Kulkarni</h5>
+                <p>Tech Lead & Senior Software Engineer</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="carousel-dots" id="carousel-dots">
+          <span class="carousel-dot active" data-index="0"></span>
+          <span class="carousel-dot" data-index="1"></span>
+          <span class="carousel-dot" data-index="2"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. BLOG SECTION -->
+    <section class="blog" id="blog">
+      <div class="section-header">
+        <span class="section-label gsap-reveal">08 / Writings</span>
+        <h2 class="section-title gradient-text gsap-reveal">Latest Publications & Thoughts</h2>
+      </div>
+
+      <div class="blog-grid">
+        
+        <!-- Post 1 -->
+        <div class="blog-card glass-card gsap-reveal hover-trigger">
+          <div class="blog-img-box">
+            <div style="width:100%; height:100%; background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); display:flex; justify-content:center; align-items:center;">
+              <i data-lucide="cpu" style="width:50px; height:50px; color: var(--accent-cyan); opacity:0.8;"></i>
+            </div>
+          </div>
+          <div class="blog-info-box">
+            <div class="blog-meta">
+              <span>Artificial Intelligence</span>
+              <span>June 2026</span>
+            </div>
+            <h3 class="blog-card-title">Demystifying CNN Latency on Edge Devices</h3>
+            <p class="blog-card-desc">Analyzing bottleneck variables, floating point computations, and optimization models required to deploy computer vision models directly to devices.</p>
+            <a href="#" class="blog-read-more hover-trigger">
+              <span>Read Full Article</span>
+              <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Post 2 -->
+        <div class="blog-card glass-card gsap-reveal hover-trigger">
+          <div class="blog-img-box">
+            <div style="width:100%; height:100%; background: linear-gradient(135deg, #0f172a 0%, #311b92 100%); display:flex; justify-content:center; align-items:center;">
+              <i data-lucide="database" style="width:50px; height:50px; color: var(--accent-purple); opacity:0.8;"></i>
+            </div>
+          </div>
+          <div class="blog-info-box">
+            <div class="blog-meta">
+              <span>Programming</span>
+              <span>May 2026</span>
+            </div>
+            <h3 class="blog-card-title">MongoDB Index Configurations for SOS Loads</h3>
+            <p class="blog-card-desc">How to structure indexes, geo-spatial maps, and replica sets to handle thousands of simultaneous patient-ambulance request pipelines.</p>
+            <a href="#" class="blog-read-more hover-trigger">
+              <span>Read Full Article</span>
+              <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Post 3 -->
+        <div class="blog-card glass-card gsap-reveal hover-trigger">
+          <div class="blog-img-box">
+            <div style="width:100%; height:100%; background: linear-gradient(135deg, #0f172a 0%, #881337 100%); display:flex; justify-content:center; align-items:center;">
+              <i data-lucide="sparkles" style="width:50px; height:50px; color: var(--accent-pink); opacity:0.8;"></i>
+            </div>
+          </div>
+          <div class="blog-info-box">
+            <div class="blog-meta">
+              <span>Career</span>
+              <span>April 2026</span>
+            </div>
+            <h3 class="blog-card-title">Navigating AI Engineering: Student Guide</h3>
+            <p class="blog-card-desc">A roadmap detailing how to bridge basic engineering university curriculums with modern frameworks, deployment servers, and API systems.</p>
+            <a href="#" class="blog-read-more hover-trigger">
+              <span>Read Full Article</span>
+              <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 11. CONTACT SECTION -->
+    <section class="contact" id="contact">
+      <div class="section-header">
+        <span class="section-label gsap-reveal">09 / Connection</span>
+        <h2 class="section-title gradient-text gsap-reveal">Initiate a Transmission</h2>
+      </div>
+
+      <div class="contact-grid">
+        
+        <div class="contact-info-panel gsap-reveal">
+          
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i data-lucide="mail"></i></div>
+            <div class="contact-info-details">
+              <h4>Email</h4>
+              <a href="mailto:ayushupadhyay@example.com" class="hover-trigger">uvishnu2008@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i data-lucide="map-pin"></i></div>
+            <div class="contact-info-details">
+              <h4>Location</h4>
+              <p>Banglore, India</p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i data-lucide="file-text"></i></div>
+            <div class="contact-info-details">
+              <h4>Resume</h4>
+              <a href="assets/resume.pdf" class="hover-trigger" download>Download CV Document</a>
+            </div>
+          </div>
+
+          <div class="contact-socials-wrap">
+            <h3 class="contact-socials-title">Networks</h3>
+            <div class="contact-socials-links">
+              <a href="https://www.linkedin.com/in/ayushupadhyay2861/" class="social-circle-btn hover-trigger" target="_blank" aria-label="LinkedIn Profile">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+              </a>
+              <a href="https://github.com/ayush2861" class="social-circle-btn hover-trigger" target="_blank" aria-label="GitHub Profile">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              </a>
+              <a href="https://instagram.com/_ayush_2861" class="social-circle-btn hover-trigger" target="_blank" aria-label="Instagram Profile">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Contact Form Card -->
+        <div class="contact-form-card glass-card gsap-reveal hover-trigger">
+          <form class="contact-form" id="contact-form">
+            
+            <div class="form-group-row">
+              <div class="form-group">
+                <label for="form-name" class="form-label">Full Name</label>
+                <input type="text" id="form-name" class="form-input hover-trigger" required placeholder="Ayush Upadhyay">
+              </div>
+              <div class="form-group">
+                <label for="form-email" class="form-label">Email Address</label>
+                <input type="email" id="form-email" class="form-input hover-trigger" required placeholder="ayush@example.com">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="form-subject" class="form-label">Subject</label>
+              <input type="text" id="form-subject" class="form-input hover-trigger" required placeholder="Project Proposal / Employment Opportunity">
+            </div>
+
+            <div class="form-group">
+              <label for="form-message" class="form-label">Message</label>
+              <textarea id="form-message" class="form-textarea hover-trigger" required placeholder="Describe your project requirements or proposal details here..."></textarea>
+            </div>
+
+            <div class="form-feedback" id="form-message-feedback"></div>
+
+            <button type="submit" class="form-btn-submit hover-trigger" id="form-submit-btn">
+              <span>Send Message</span>
+              <i data-lucide="send"></i>
+            </button>
+
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 12. FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <a href="#home" class="footer-logo hover-trigger">AYUSH</a>
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/ayushupadhyay2861/" class="footer-social-link hover-trigger" target="_blank">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="https://github.com/ayush2861" class="footer-social-link hover-trigger" target="_blank">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        </a>
+        <a href="https://instagram.com/_ayush_2861" class="footer-social-link hover-trigger" target="_blank">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        </a>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="copyright" id="copyright-text">
+        &copy; <span id="copyright-year">2026</span> Ayush Upadhyay. All rights reserved. Created for Innovation.
+      </div>
+      <button class="back-to-top-btn hover-trigger" id="back-to-top" aria-label="Scroll Back to Top">
+        <i data-lucide="arrow-up"></i>
+      </button>
+    </div>
+  </footer>
+
+  <!-- 13. POPUP MODAL (Dynamic Project Detailed View) -->
+  <div class="modal-overlay" id="project-modal">
+    <div class="modal-card glass-card">
+      <button class="modal-close-btn hover-trigger" id="modal-close" aria-label="Close Project Modal">
+        <i data-lucide="x"></i>
+      </button>
+      
+      <div class="modal-img-box">
+        <img src="" alt="" class="modal-img" id="modal-project-img">
+      </div>
+
+      <div class="modal-content-box">
+        <div class="modal-category" id="modal-project-cat">Category</div>
+        <h3 class="modal-title" id="modal-project-title">Project Title</h3>
+        <p class="modal-desc" id="modal-project-desc">Detailed project description goes here.</p>
+        
+        <div class="modal-tech-title">Tech Stack Configurations</div>
+        <div class="modal-tech-tags" id="modal-project-tech">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <div class="modal-actions">
+          <a href="#" class="modal-btn btn-github hover-trigger" id="modal-project-code-btn" target="_blank">View GitHub Codebase</a>
+          <a href="#" class="modal-btn btn-live hover-trigger" id="modal-project-live-btn" target="_blank">Launch Deployment</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GSAP Animation Library CDNs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+  <!-- Lenis Smooth Scrolling CDN -->
+  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.27/bundled/lenis.min.js"></script>
+  
+  <!-- Core Script File -->
+  <script src="js/main.js"></script>
+</body>
+</html>
