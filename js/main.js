@@ -837,6 +837,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     if (isLight) {
+      if (window.SymbioteLiquid) {
+        window.SymbioteLiquid.start();
+      }
       if (window.EditorialParticlePortrait) {
         window.EditorialParticlePortrait.start();
       }
@@ -844,8 +847,13 @@ document.addEventListener("DOMContentLoaded", () => {
         { y: 30, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.7, stagger: 0.1, ease: "power3.out" }
       );
-    } else if (window.EditorialParticlePortrait) {
-      window.EditorialParticlePortrait.stop();
+    } else {
+      if (window.SymbioteLiquid) {
+        window.SymbioteLiquid.stop();
+      }
+      if (window.EditorialParticlePortrait) {
+        window.EditorialParticlePortrait.stop();
+      }
     }
     
     // Change icon inside toggle
