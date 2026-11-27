@@ -145,7 +145,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Draw subtle grid mesh
     const gridSize = 60;
     ctx.strokeStyle = document.body.classList.contains("light-theme") 
-      ? "rgba(0, 0, 0, 0.015)" 
+      ? "rgba(255, 255, 255, 0.025)" 
       : "rgba(255, 255, 255, 0.015)";
     ctx.lineWidth = 1;
     
@@ -186,7 +186,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
       ctx.fillStyle = document.body.classList.contains("light-theme") 
-        ? `rgba(79, 172, 254, ${p.opacity})` 
+        ? `rgba(255, 255, 255, ${p.opacity * 0.7})` 
         : `rgba(0, 242, 254, ${p.opacity})`;
       ctx.fill();
     });
@@ -203,7 +203,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (dist < maxDistance) {
           const alpha = (1 - dist / maxDistance) * 0.08;
           ctx.strokeStyle = document.body.classList.contains("light-theme")
-            ? `rgba(79, 172, 254, ${alpha})`
+            ? `rgba(255, 255, 255, ${alpha * 0.7})`
             : `rgba(0, 242, 254, ${alpha})`;
           ctx.beginPath();
           ctx.moveTo(pi.x, pi.y);
@@ -828,10 +828,22 @@ document.addEventListener("DOMContentLoaded", () => {
     
     // Smooth fade variables shift
     gsap.to("body", {
-      backgroundColor: isLight ? "#fafafa" : "#050505",
-      color: isLight ? "#09090b" : "#ffffff",
+      backgroundColor: isLight ? "#000000" : "#050505",
+      color: "#ffffff",
       duration: 0.5
     });
+
+    if (isLight) {
+      if (window.EditorialParticlePortrait) {
+        window.EditorialParticlePortrait.start();
+      }
+      gsap.fromTo(".editorial-hero-backdrop span",
+        { y: 30, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.7, stagger: 0.1, ease: "power3.out" }
+      );
+    } else if (window.EditorialParticlePortrait) {
+      window.EditorialParticlePortrait.stop();
+    }
     
     // Change icon inside toggle
     themeToggleBtn.innerHTML = isLight 
