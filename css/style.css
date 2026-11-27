@@ -98,19 +98,6 @@ body {
   transition: width 0.2s, height 0.2s, background-color 0.3s;
 }
 
-.custom-cursor-glow {
-  width: var(--cursor-glow-size);
-  height: var(--cursor-glow-size);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.015);
-  border-radius: 50%;
-  position: fixed;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  z-index: 9999;
-  transition: transform 0.08s ease-out, width 0.3s, height 0.3s, background-color 0.3s, border-color 0.3s;
-}
-
 /* Cursor Hover states */
 body.hovering .custom-cursor {
   width: 24px;
@@ -118,12 +105,6 @@ body.hovering .custom-cursor {
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid var(--text-primary);
   backdrop-filter: blur(4px);
-}
-body.hovering .custom-cursor-glow {
-  width: 70px;
-  height: 70px;
-  background: var(--glass-glow);
-  border-color: var(--accent-cyan);
 }
 
 /* Dragging state */

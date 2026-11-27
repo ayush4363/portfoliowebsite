@@ -67,13 +67,11 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   gsap.ticker.lagSmoothing(0);
 
-  // --- 3. CUSTOM CURSOR & SMOOTH GLOW ---
+  // --- 3. CUSTOM CURSOR ---
   const cursor = document.getElementById("cursor");
-  const cursorGlow = document.getElementById("cursor-glow");
   
   let mouseX = 0, mouseY = 0;
   let cursorX = 0, cursorY = 0;
-  let glowX = 0, glowY = 0;
   
   window.addEventListener("mousemove", (e) => {
     mouseX = e.clientX;
@@ -87,12 +85,6 @@ document.addEventListener("DOMContentLoaded", () => {
     cursorY += (mouseY - cursorY) * 0.15;
     cursor.style.left = `${cursorX}px`;
     cursor.style.top = `${cursorY}px`;
-    
-    // Cursor Outer Glow lag (slightly slower for parallax feel)
-    glowX += (mouseX - glowX) * 0.08;
-    glowY += (mouseY - glowY) * 0.08;
-    cursorGlow.style.left = `${glowX}px`;
-    cursorGlow.style.top = `${glowY}px`;
     
     requestAnimationFrame(animateCursor);
   }
@@ -260,7 +252,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setTimeout(type, 1000);
 
   // --- 7. MAGNETIC BUTTONS EFFECT ---
-  const magneticElements = document.querySelectorAll(".btn-primary, .btn-secondary, .social-circle-btn, .nav-cta-btn");
+  const magneticElements = document.querySelectorAll(".btn-primary, .btn-secondary, .social-circle-btn");
   magneticElements.forEach((el) => {
     el.addEventListener("mousemove", (e) => {
       const bound = el.getBoundingClientRect();
@@ -286,6 +278,55 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   });
+
+  // --- 7B. HIRE ME BUTTON: FOLLOW CURSOR FOR 5 SECONDS ON HOVER ---
+  const hireBtn = document.querySelector(".nav-cta-btn");
+  if (hireBtn) {
+    let isFollowing = false;
+    let followTimer = null;
+    let originCenterX = 0;
+    let originCenterY = 0;
+
+    hireBtn.addEventListener("mouseenter", () => {
+      if (!isFollowing) {
+        const rect = hireBtn.getBoundingClientRect();
+        originCenterX = rect.left + rect.width / 2;
+        originCenterY = rect.top + rect.height / 2;
+        isFollowing = true;
+        hireBtn.style.transition = "background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease";
+        gsap.set(hireBtn, { zIndex: 10002, position: "relative" });
+        if (cursor) cursor.style.opacity = "0";
+        document.body.classList.remove("hovering");
+
+        followTimer = setTimeout(() => {
+          isFollowing = false;
+          if (cursor) cursor.style.opacity = "";
+          gsap.to(hireBtn, {
+            x: 0,
+            y: 0,
+            duration: 0.6,
+            ease: "elastic.out(1, 0.4)",
+            overwrite: "auto",
+            onComplete: () => {
+              hireBtn.style.transition = "";
+              gsap.set(hireBtn, { clearProps: "zIndex,position" });
+            }
+          });
+        }, 5000);
+      }
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (!isFollowing) return;
+      gsap.to(hireBtn, {
+        x: e.clientX - originCenterX,
+        y: e.clientY - originCenterY,
+        duration: 0.2,
+        ease: "power2.out",
+        overwrite: "auto"
+      });
+    });
+  }
 
   // --- 8. 3D TILT EFFECT FOR IMAGES AND CARDS ---
   const tiltElements = document.querySelectorAll("#profile-wrap, .project-card, .skills-category-card, .achievement-card, #featured-display");
