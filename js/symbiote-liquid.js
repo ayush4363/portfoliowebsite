@@ -16,6 +16,7 @@
   let letterTexture = null;
   let rafId = null;
   let resizeObserver = null;
+  let heroObserver = null;
   let isRunning = false;
 
   const NUM_TENDRILS = 14;
@@ -74,7 +75,7 @@
     }
 
     renderer.setClearColor(0x000000, 0);
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
     renderer.setPixelRatio(dpr);
 
     scene = new THREE.Scene();
@@ -243,6 +244,9 @@
 
       void main() {
         vec2 p = vec2((vUv.x - 0.5) * uAspect, vUv.y - 0.5);
+
+        // Skip pixels outside the AYUSH UPADHYAY text band for 4x faster rendering
+        if (abs(p.y - 0.07) > 0.24) discard;
 
         float d = mapAll(p, vUv);
         float alpha = smoothstep(0.0014, -0.0005, d);
@@ -446,10 +450,32 @@
     }
 
     isRunning = true;
+    let isHeroVisible = true;
     const clock = new THREE.Clock();
 
+    if (typeof IntersectionObserver !== "undefined") {
+      heroObserver = new IntersectionObserver((entries) => {
+        const vis = entries[0] && entries[0].isIntersecting;
+        if (vis && !isHeroVisible) {
+          isHeroVisible = true;
+          clock.getDelta(); // reset delta so no jump after pause
+          if (isRunning && rafId === null) animate();
+        } else if (!vis) {
+          isHeroVisible = false;
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        }
+      }, { threshold: 0.02 });
+      heroObserver.observe(hero);
+    }
+
     function animate() {
-      if (!isRunning) return;
+      if (!isRunning || !isHeroVisible) {
+        rafId = null;
+        return;
+      }
       rafId = requestAnimationFrame(animate);
 
       const dt = Math.min(clock.getDelta(), 0.05);
@@ -572,6 +598,10 @@
     if (resizeObserver) {
       resizeObserver.disconnect();
       resizeObserver = null;
+    }
+    if (heroObserver) {
+      heroObserver.disconnect();
+      heroObserver = null;
     }
     if (geometry) {
       geometry.dispose();

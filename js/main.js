@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const typingStrings = [
     "AI & ML Engineer",
     "Full Stack Developer",
-    "Startup Builder",
+    "Builder",
     "Creative Problem Solver"
   ];
   

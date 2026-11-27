@@ -16,6 +16,7 @@
   let uniforms = null;
   let rafId = null;
   let resizeObserver = null;
+  let heroObserver = null;
   let isRunning = false;
 
   let targetParallaxX = 0;
@@ -431,11 +432,33 @@
     document.addEventListener("mouseleave", onPointerLeave);
 
     isRunning = true;
+    let isHeroVisible = true;
     assembleStart = performance.now();
+
+    const heroEl = document.getElementById("home");
+    if (heroEl && typeof IntersectionObserver !== "undefined") {
+      heroObserver = new IntersectionObserver((entries) => {
+        const vis = entries[0] && entries[0].isIntersecting;
+        if (vis && !isHeroVisible) {
+          isHeroVisible = true;
+          if (isRunning && rafId === null) animate();
+        } else if (!vis) {
+          isHeroVisible = false;
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        }
+      }, { threshold: 0.02 });
+      heroObserver.observe(heroEl);
+    }
 
     const clock = new THREE.Clock();
     function animate() {
-      if (!isRunning) return;
+      if (!isRunning || !isHeroVisible) {
+        rafId = null;
+        return;
+      }
       rafId = requestAnimationFrame(animate);
 
       const elapsedAssemble = (performance.now() - assembleStart) / 1800;
@@ -463,6 +486,10 @@
     if (resizeObserver) {
       resizeObserver.disconnect();
       resizeObserver = null;
+    }
+    if (heroObserver) {
+      heroObserver.disconnect();
+      heroObserver = null;
     }
     window.removeEventListener("mousemove", onPointerMove);
     window.removeEventListener("touchstart", onPointerMove);

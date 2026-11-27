@@ -2351,10 +2351,11 @@ body.light-theme .editorial-hero-backdrop {
   gap: 0.14em;
   flex-wrap: nowrap;
   font-family: 'Oswald', var(--font-title);
-  font-size: clamp(4.2rem, 13.8vw, 12.8rem);
+  font-size: clamp(4.0rem, 13.2vw, 12.2rem);
   font-weight: 700;
   line-height: 0.88;
   letter-spacing: 0.01em;
+  padding: 0 1.2%;
   color: #ffffff;
   text-transform: uppercase;
   white-space: nowrap;
@@ -2384,8 +2385,8 @@ body.light-theme .editorial-hero-socials {
   align-items: center;
   gap: 14px;
   position: absolute;
-  top: calc(43% + 0.58 * clamp(4.2rem, 13.8vw, 12.8rem));
-  right: 4%;
+  top: calc(43% + 0.58 * clamp(4.0rem, 13.2vw, 12.2rem));
+  right: 2.5%;
   z-index: 4;
 }
 
