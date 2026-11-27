@@ -41,7 +41,7 @@
     const ny = -(((clientY - rect.top) / rect.height) * 2 - 1);
 
     // Map normalized canvas coords into 3D world space at z=0
-    const halfH = Math.tan((38 * Math.PI) / 360) * 2.78;
+    const halfH = Math.tan((38 * Math.PI) / 360) * 2.66;
     const halfW = halfH * (rect.width / rect.height);
     targetWorldX = nx * halfW;
     targetWorldY = ny * halfH;
@@ -92,7 +92,7 @@
     const width = container.clientWidth || 440;
     const height = container.clientHeight || 520;
     camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 10);
-    camera.position.set(0, -0.06, 2.78);
+    camera.position.set(0, -0.02, 2.66);
 
     const positions = new Float32Array(count * 3);
     const sizes = new Float32Array(count);
@@ -203,9 +203,9 @@
           pos.z += rim * 0.05;
         }
 
-        // Subtle 3D rotation / parallax from cursor
-        float rotY = uParallax.x * 0.12;
-        float rotX = -uParallax.y * 0.08;
+        // Subtle 3D rotation / parallax from cursor (keeps straight-on head orientation)
+        float rotY = uParallax.x * 0.07;
+        float rotX = -uParallax.y * 0.05;
         float cy = cos(rotY), sy = sin(rotY);
         float cx = cos(rotX), sx = sin(rotX);
 
@@ -215,7 +215,7 @@
         vec4 mvPosition = modelViewMatrix * vec4(p2, 1.0);
         gl_Position = projectionMatrix * mvPosition;
 
-        float depthScale = 2.78 / max(0.5, -mvPosition.z);
+        float depthScale = 2.66 / max(0.5, -mvPosition.z);
         gl_PointSize = clamp(aSize * 1.85 * uPixelRatio * depthScale, 1.6, 4.4);
 
         vBrightness = aBrightness;
@@ -288,8 +288,8 @@
         // Slightly behind foreground particles to form dark 3D depth separation
         pos.z -= 0.05;
 
-        float rotY = uParallax.x * 0.12;
-        float rotX = -uParallax.y * 0.08;
+        float rotY = uParallax.x * 0.07;
+        float rotX = -uParallax.y * 0.05;
         float cy = cos(rotY), sy = sin(rotY);
         float cx = cos(rotX), sx = sin(rotX);
 
@@ -299,7 +299,7 @@
         vec4 mvPosition = modelViewMatrix * vec4(p2, 1.0);
         gl_Position = projectionMatrix * mvPosition;
 
-        float depthScale = 2.78 / max(0.5, -mvPosition.z);
+        float depthScale = 2.66 / max(0.5, -mvPosition.z);
         gl_PointSize = clamp(aSize * 8.5 * uPixelRatio * depthScale, 6.0, 20.0);
         vAssemble = ease;
       }
@@ -344,8 +344,8 @@
         vPlanePos = position.xy;
 
         vec3 pos = vec3(position.xy, 0.02);
-        float rotY = uParallax.x * 0.12;
-        float rotX = -uParallax.y * 0.08;
+        float rotY = uParallax.x * 0.07;
+        float rotX = -uParallax.y * 0.05;
         float cy = cos(rotY), sy = sin(rotY);
         float cx = cos(rotX), sx = sin(rotX);
 

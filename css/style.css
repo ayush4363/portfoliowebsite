@@ -2253,6 +2253,7 @@ body.light-theme .footer-bottom {
    CINEMATIC BLACK & WHITE EDITORIAL LIGHT MODE
    ========================================================= */
 .editorial-hero-backdrop,
+.editorial-hero-socials,
 .profile-img-editorial {
   display: none;
 }
@@ -2332,7 +2333,7 @@ body.light-theme .hero {
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
-  padding: 76px 6% 42px;
+  padding: 68px 6% 28px;
   overflow: hidden;
   gap: 0;
 }
@@ -2362,6 +2363,16 @@ body.light-theme .editorial-hero-backdrop {
   text-shadow: 0 12px 45px rgba(255, 255, 255, 0.08);
 }
 
+body.light-theme .editorial-hero-socials {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: absolute;
+  top: calc(43% + 0.58 * clamp(4.2rem, 13.8vw, 12.8rem));
+  right: 4%;
+  z-index: 4;
+}
+
 body.light-theme .hero-image-area {
   position: relative;
   order: 1;
@@ -2376,8 +2387,8 @@ body.light-theme .hero-image-area {
 }
 
 body.light-theme .profile-frame-wrap {
-  width: min(760px, 96vw);
-  height: min(740px, 78vh);
+  width: min(880px, 96vw);
+  height: min(820px, 84vh);
 }
 
 body.light-theme .profile-glow-back,
@@ -2622,6 +2633,9 @@ body.light-theme .social-circle-btn:hover {
     flex-direction: column;
     gap: 0;
     font-size: clamp(4rem, 20vw, 6.2rem);
+  }
+  body.light-theme .editorial-hero-socials {
+    display: none;
   }
   body.light-theme .profile-frame-wrap {
     height: min(460px, 56vh);
