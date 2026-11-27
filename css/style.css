@@ -234,15 +234,21 @@ body.dragging .custom-cursor {
   position: fixed;
   top: 0;
   left: 0;
-  margin-left: -80px;
   width: 100%;
   height: 80px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 8%;
+  padding: 0 2.5rem;
+  gap: 1.5rem;
   z-index: 1000;
   transition: var(--transition-smooth);
+}
+
+.navbar nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
 }
 
 .navbar.scrolled {
@@ -260,7 +266,6 @@ body.light-theme .navbar.scrolled {
 .nav-logo {
   font-family: var(--font-title);
   font-size: 1.5rem;
-  margin-right: 3rem;
   font-weight: 700;
   letter-spacing: 0.15em;
   color: var(--text-primary);
@@ -2089,6 +2094,9 @@ body.light-theme .footer-bottom {
 
 /* --- RESPONSIVE MEDIA QUERIES --- */
 @media (max-width: 1200px) {
+  .nav-menu {
+    gap: 1.4rem;
+  }
   .hero-title-name {
     font-size: 4.2rem;
   }
@@ -2141,8 +2149,13 @@ body.light-theme .footer-bottom {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .navbar nav,
   .nav-menu {
     display: none;
+  }
+
+  .nav-actions {
+    margin-left: auto;
   }
 
   .mobile-hamburger {

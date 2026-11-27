@@ -471,7 +471,7 @@ document.addEventListener("DOMContentLoaded", () => {
             currentCount = countTo;
             clearInterval(counter);
           }
-          num.textContent = currentCount + (countTo === 2500 ? "+" : "");
+          num.textContent = currentCount + (countTo === 2500 || countTo === 9 ? "+" : "");
         }, 20);
       }
     });
