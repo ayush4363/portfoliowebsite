@@ -483,6 +483,15 @@ document.addEventListener("DOMContentLoaded", () => {
       live: "https://a-isecurity.vercel.app/",
       img: "assets/aisecurity_mockup.jpg"
     },
+    "healthcare-emergency": {
+      title: "Healthcare Emergency SOS App",
+      category: "Healthcare App",
+      desc: "A real-time emergency response app bridging regional medical resources. Tracks hospital availability metrics (ICU beds, doctors, and blood inventories) while providing geo-positioned SOS paging channels for distressed citizens.",
+      tech: ["Mobile App", "Node.js", "Express API", "MongoDB Geospatial", "Google Maps SDK"],
+      code: "https://github.com/ayush2861/hospital-idea-main",
+      live: "https://github.com/ayush2861/hospital-idea-main",
+      img: "assets/healthcare_mockup.jpg"
+    },
     "todo-app": {
       title: "Minimalist glass Todo Portal",
       category: "Interactive App",
