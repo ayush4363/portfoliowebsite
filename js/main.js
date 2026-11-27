@@ -40,6 +40,9 @@ document.addEventListener("DOMContentLoaded", () => {
           loader.style.display = "none";
           // Trigger Entrance Animations after loader disappears
           triggerEntranceAnimations();
+          if (document.body.classList.contains("light-theme") && window.EditorialParticlePortrait) {
+            window.EditorialParticlePortrait.replayAssembly();
+          }
         }
       });
     }

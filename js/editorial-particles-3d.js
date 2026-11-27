@@ -438,7 +438,7 @@
       if (!isRunning) return;
       rafId = requestAnimationFrame(animate);
 
-      const elapsedAssemble = (performance.now() - assembleStart) / 1400;
+      const elapsedAssemble = (performance.now() - assembleStart) / 1800;
       uniforms.uAssemble.value = Math.min(1.0, elapsedAssemble);
       uniforms.uTime.value = clock.getElapsedTime();
 
@@ -503,7 +503,16 @@
     uniforms = null;
   }
 
-  window.EditorialParticlePortrait = { start, stop };
+  function replayAssembly() {
+    if (!isRunning) {
+      start();
+    } else {
+      assembleStart = performance.now();
+      if (uniforms) uniforms.uAssemble.value = 0;
+    }
+  }
+
+  window.EditorialParticlePortrait = { start, stop, replayAssembly };
 
   document.addEventListener("DOMContentLoaded", () => {
     if (document.body.classList.contains("light-theme")) {
