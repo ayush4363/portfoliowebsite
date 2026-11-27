@@ -109,6 +109,7 @@
       uAspect: { value: (hero.clientWidth || 1200) / (hero.clientHeight || 800) },
       uCore: { value: new THREE.Vector4(0, 0.07, 0.018, 0) },
       uEngulf: { value: 0 },
+      uDragging: { value: 0 },
       uLetterSize: { value: new THREE.Vector2(0.05, 0.08) },
       uLetterTex: { value: letterTexture },
       uTips: { value: tendrilTips },
@@ -131,6 +132,7 @@
       uniform float uAspect;
       uniform vec4 uCore;
       uniform float uEngulf;
+      uniform float uDragging;
       uniform vec2 uLetterSize;
       uniform sampler2D uLetterTex;
       uniform vec4 uTips[${NUM_TENDRILS}];
@@ -245,8 +247,8 @@
       void main() {
         vec2 p = vec2((vUv.x - 0.5) * uAspect, vUv.y - 0.5);
 
-        // Skip pixels outside the AYUSH UPADHYAY text band for 4x faster rendering
-        if (abs(p.y - 0.07) > 0.24) discard;
+        // Skip pixels outside the AYUSH UPADHYAY text band unless being dragged
+        if (uDragging < 0.5 && abs(p.y - 0.07) > 0.24) discard;
 
         float d = mapAll(p, vUv);
         float alpha = smoothstep(0.0014, -0.0005, d);
@@ -330,6 +332,144 @@
     let currentEl = null;
     let lastTargetIdx = -1;
     let wrapDirection = 1;
+
+    // Drag-and-drop symbiote takeover & pull-off-to-reset state
+    let isDragging = false;
+    let isPullingOff = false;
+    let isTakenOver = false;
+    let pullStartClientX = 0;
+    let pullStartClientY = 0;
+    let dragX = 0;
+    let dragY = 0;
+    let dragVelX = 0;
+    let dragVelY = 0;
+
+    function clientToHeroCoords(clientX, clientY) {
+      const r = hero.getBoundingClientRect();
+      if (!r.width || !r.height) return { x: 0, y: 0 };
+      const asp = r.width / r.height;
+      return {
+        x: ((clientX - r.left) / r.width - 0.5) * asp,
+        y: 0.5 - (clientY - r.top) / r.height
+      };
+    }
+
+    function onDragStart(e) {
+      if (!isRunning) return;
+      const pt = e.touches ? e.touches[0] : e;
+      const pos = clientToHeroCoords(pt.clientX, pt.clientY);
+
+      // If portrait is currently Venom, grabbing & pulling it peels the symbiote off to reset
+      if (isTakenOver) {
+        const portraitWrap = document.getElementById("profile-wrap");
+        if (portraitWrap) {
+          const pr = portraitWrap.getBoundingClientRect();
+          const onPortrait =
+            pt.clientX >= pr.left + pr.width * 0.08 &&
+            pt.clientX <= pr.right - pr.width * 0.08 &&
+            pt.clientY >= pr.top + pr.height * 0.04 &&
+            pt.clientY <= pr.bottom;
+          if (onPortrait) {
+            isPullingOff = true;
+            isDragging = true;
+            pullStartClientX = pt.clientX;
+            pullStartClientY = pt.clientY;
+            currentX = pos.x;
+            currentY = pos.y;
+            dragX = pos.x;
+            dragY = pos.y;
+            dragVelX = 0;
+            dragVelY = 0;
+            canvas.style.opacity = "1";
+            canvas.classList.add("is-dragging");
+            if (e.cancelable) e.preventDefault();
+          }
+        }
+        return;
+      }
+
+      const dist = Math.hypot(pos.x - currentX, pos.y - currentY);
+      if (dist < 0.11) {
+        isDragging = true;
+        dragX = pos.x;
+        dragY = pos.y;
+        dragVelX = 0;
+        dragVelY = 0;
+        currentEl = null;
+        renderSelectedLetterMask(null, hero);
+        canvas.classList.add("is-dragging");
+        if (e.cancelable) e.preventDefault();
+      }
+    }
+
+    function onDragMove(e) {
+      if (!isDragging) return;
+      const pt = e.touches ? e.touches[0] : e;
+      const pos = clientToHeroCoords(pt.clientX, pt.clientY);
+      dragVelX = (pos.x - dragX) * 0.5 + dragVelX * 0.5;
+      dragVelY = (pos.y - dragY) * 0.5 + dragVelY * 0.5;
+      dragX = pos.x;
+      dragY = pos.y;
+
+      if (isPullingOff) {
+        const pullDist = Math.hypot(pt.clientX - pullStartClientX, pt.clientY - pullStartClientY);
+        if (pullDist > 75) {
+          isPullingOff = false;
+          isTakenOver = false;
+          const portraitWrap = document.getElementById("profile-wrap");
+          if (portraitWrap) portraitWrap.style.cursor = "";
+          if (window.EditorialParticlePortrait && window.EditorialParticlePortrait.resetTakeover) {
+            window.EditorialParticlePortrait.resetTakeover();
+          }
+        }
+      }
+
+      if (e.cancelable) e.preventDefault();
+    }
+
+    function onDragEnd(e) {
+      if (!isDragging) return;
+      isDragging = false;
+      canvas.classList.remove("is-dragging");
+
+      if (isPullingOff) {
+        // Released before pulling far enough: snap symbiote back onto portrait
+        isPullingOff = false;
+        canvas.style.opacity = "0";
+        return;
+      }
+
+      const pt = e.changedTouches ? e.changedTouches[0] : e;
+      const portraitWrap = document.getElementById("profile-wrap");
+      if (portraitWrap && pt) {
+        const pr = portraitWrap.getBoundingClientRect();
+        const overPortrait =
+          pt.clientX >= pr.left + pr.width * 0.12 &&
+          pt.clientX <= pr.right - pr.width * 0.12 &&
+          pt.clientY >= pr.top + pr.height * 0.06 &&
+          pt.clientY <= pr.bottom;
+
+        if (overPortrait && window.EditorialParticlePortrait && window.EditorialParticlePortrait.triggerTakeover) {
+          isTakenOver = true;
+          canvas.style.opacity = "0";
+          portraitWrap.style.cursor = "grab";
+          const normX = ((pt.clientX - pr.left) / pr.width - 0.5) * 1.4;
+          const normY = (0.5 - (pt.clientY - pr.top) / pr.height) * 1.6;
+          window.EditorialParticlePortrait.triggerTakeover(normX, normY);
+          return;
+        }
+      }
+
+      // Dropped outside portrait: smoothly resume letter hunting from drop spot
+      enterPhase(0);
+    }
+
+    hero.addEventListener("mousedown", onDragStart);
+    window.addEventListener("mousemove", onDragMove);
+    window.addEventListener("mouseup", onDragEnd);
+    hero.addEventListener("touchstart", onDragStart, { passive: false });
+    window.addEventListener("touchmove", onDragMove, { passive: false });
+    window.addEventListener("touchend", onDragEnd);
 
     const tendrilState = Array.from({ length: NUM_TENDRILS }, (_, i) => ({
       angle: (i / NUM_TENDRILS) * Math.PI * 2,
@@ -481,6 +621,37 @@
       const dt = Math.min(clock.getDelta(), 0.05);
       const t = clock.elapsedTime;
       uniforms.uTime.value = t;
+      uniforms.uDragging.value = isDragging ? 1.0 : 0.0;
+
+      if (isTakenOver) {
+        return;
+      }
+
+      if (isDragging) {
+        currentX += (dragX - currentX) * 0.35;
+        currentY += (dragY - currentY) * 0.35;
+        trailX += (currentX - dragVelX * 1.8 - trailX) * 0.18;
+        trailY += (currentY - dragVelY * 1.8 - trailY) * 0.18;
+        uniforms.uEngulf.value = 0.0;
+        uniforms.uCore.value.set(currentX, currentY, 0.022 + 0.003 * Math.sin(t * 4.0), 0);
+
+        const dragAngle = Math.atan2(-dragVelY, -dragVelX);
+        const dragSpeed = Math.min(1.0, Math.hypot(dragVelX, dragVelY) * 18.0);
+        for (let i = 0; i < NUM_TENDRILS; i++) {
+          const ts = tendrilState[i];
+          const baseDir = (i / NUM_TENDRILS) * Math.PI * 2.0;
+          const desiredAngle = baseDir + Math.sin(t * 2.2 + i) * 0.3 + (i % 2 === 0 ? dragAngle * 0.25 * dragSpeed : 0);
+          const desiredReach = 0.045 + (i % 3 === 0 ? 0.045 : 0.025) * (0.8 + dragSpeed * 0.8);
+          ts.angle += (desiredAngle - ts.angle) * 0.15;
+          ts.reach += (desiredReach - ts.reach) * 0.15;
+          const ox = Math.cos(ts.angle) * 0.009;
+          const oy = Math.sin(ts.angle) * 0.007;
+          tendrilTips[i].set(currentX + Math.cos(ts.angle) * ts.reach, currentY + Math.sin(ts.angle) * ts.reach * 0.9, 0.009, 0);
+          tendrilParams[i].set(ox, oy, (i % 2 === 0 ? 1 : -1) * 0.012, 4.5);
+        }
+        renderer.render(scene, camera);
+        return;
+      }
 
       phaseElapsed += dt;
       if (phaseElapsed >= phaseDuration) {
@@ -626,7 +797,14 @@
     uniforms = null;
   }
 
-  window.SymbioteLiquid = { start, stop };
+  function resetFromTakeover() {
+    const canvas = document.getElementById("symbiote-canvas");
+    if (canvas) canvas.style.opacity = "";
+    stop();
+    start();
+  }
+
+  window.SymbioteLiquid = { start, stop, resetFromTakeover };
 
   document.addEventListener("DOMContentLoaded", () => {
     if (document.body.classList.contains("light-theme")) {

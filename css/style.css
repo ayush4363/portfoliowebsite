@@ -2255,6 +2255,7 @@ body.light-theme .footer-bottom {
 .editorial-hero-backdrop,
 .editorial-hero-socials,
 .symbiote-canvas,
+.reset-takeover-btn,
 .profile-img-editorial {
   display: none;
 }
@@ -2378,6 +2379,41 @@ body.light-theme .symbiote-canvas {
   height: 100%;
   z-index: 2;
   pointer-events: none;
+}
+
+body.light-theme .symbiote-canvas.is-dragging {
+  z-index: 6;
+}
+
+body.light-theme .reset-takeover-btn {
+  display: none;
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+body.light-theme .reset-takeover-btn.visible {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+body.light-theme .reset-takeover-btn:hover {
+  background: #ffffff;
+  color: #000000;
 }
 
 body.light-theme .editorial-hero-socials {
@@ -2659,6 +2695,41 @@ body.light-theme .social-circle-btn:hover {
   height: 100%;
   z-index: 2;
   pointer-events: none;
+}
+
+body.light-theme .symbiote-canvas.is-dragging {
+  z-index: 6;
+}
+
+body.light-theme .reset-takeover-btn {
+  display: none;
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+body.light-theme .reset-takeover-btn.visible {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+body.light-theme .reset-takeover-btn:hover {
+  background: #ffffff;
+  color: #000000;
 }
 
 body.light-theme .editorial-hero-socials {
