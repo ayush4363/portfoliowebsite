@@ -438,32 +438,41 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // --- 10. PROJECT DETAILED POPUP MODAL & DATABASE ---
   const projectDatabase = {
+    "titanops": {
+      title: "TitanOps AI — Cloud SRE & Runbook Assistant",
+      category: "AI & ML",
+      desc: "An enterprise-grade autonomous AI assistant engineered for Site Reliability Engineering (SRE), production incident triage, and runbook operations—grounded in technical documentation with verified page citations and structured diagnosis trees.",
+      tech: ["FastAPI", "Python", "PyMuPDF", "LangChain", "ChromaDB", "Gemini"],
+      code: "https://github.com/ayush2861/Mirai3semgenai",
+      live: "https://titanopsai.vercel.app/",
+      img: "assets/titanops_mockup.png"
+    },
     "movie-streaming": {
       title: "Movie Streaming Platform",
       category: "Full Stack",
       desc: "A premium video catalog portal that mirrors modern cinematic client expectations. Implements smooth grid transitions, complex searching indexes, ambient color dynamic filters, bookmark libraries, and responsive player frames.",
       tech: ["HTML5", "CSS3 Grid", "Vanilla JS", "JSON Schema", "Backdrop Blur Filters"],
       code: "https://github.com/ayush2861/MOVIESSS",
-      live: "https://github.com/ayush2861",
+      live: "https://ayu-movies.onrender.com/",
       img: "assets/movies_mockup.jpg"
     },
-    "healthcare-emergency": {
-      title: "Healthcare Emergency SOS Network",
-      category: "Full Stack Development",
-      desc: "A highly robust response center bridging regional medical resources. Tracks hospital availability metrics (ICU beds, doctors, and blood inventories) while providing geo-positioned SOS paging channels for distressed citizens.",
-      tech: ["Node.js", "Express API", "MongoDB Geospatial", "Semantic UI", "Google Maps SDK"],
-      code: "https://github.com/ayush2861/hospital-idea-main",
-      live: "https://github.com/ayush2861",
-      img: "assets/healthcare_mockup.jpg"
+    "rukoji-app": {
+      title: "Rukoji Android App",
+      category: "Android App",
+      desc: "Control your scroll, not algorithms. Rukoji is a digital-wellbeing Android application featuring active protection against adult sites and short-form reels, a 30-day focus streak tracker, 25-minute focus sessions, and real-time interception analytics.",
+      tech: ["Kotlin", "Android SDK", "Accessibility Service", "Domain Filtering", "Material UI"],
+      code: "https://github.com/ayush4363",
+      live: "https://rukojiapp.onrender.com/",
+      img: "assets/rukoji_mockup.png"
     },
-    "news-synapse": {
-      title: "Synapse Tech Media Platform",
-      category: "Full Stack",
-      desc: "A responsive reading space presenting articles using Apple-inspired editorial typography. Offers bookmarking databases, dynamic grid systems, categories indexing, and lazy loading image pipelines.",
-      tech: ["HTML", "CSS Flexbox", "JavaScript Core", "REST API integration", "Responsive Design"],
-      code: "https://github.com/ayush2861/newswebsite-main",
-      live: "https://github.com/ayush2861",
-      img: "assets/news_mockup.jpg"
+    "aisecurity": {
+      title: "The Possessed Butler — AI Security",
+      category: "AI & ML",
+      desc: "An AI agent with built-in security that reads emails, browses the web, and analyzes documents safely—detecting and blocking hidden prompt injections, malicious content, and suspicious links before they can cause harm.",
+      tech: ["Python", "AI Agents", "Prompt Injection Defense", "Security Guardrails", "Web UI"],
+      code: "https://github.com/ayush4363/AIsecurity",
+      live: "https://a-isecurity.vercel.app/",
+      img: "assets/aisecurity_mockup.jpg"
     },
     "todo-app": {
       title: "Minimalist glass Todo Portal",
@@ -471,8 +480,8 @@ document.addEventListener("DOMContentLoaded", () => {
       desc: "A minimal task assistant designed with high translucent glass borders and smooth check animations. Uses local storage interfaces to provide secure data persistence directly on the client side.",
       tech: ["HTML5 semantic tags", "CSS Glassmorphism", "Local Storage API", "Vanilla JS ES6"],
       code: "https://github.com/ayush2861/todolist",
-      live: "https://github.com/ayush2861",
-      img: "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%25%22 height=%22100%25%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%2313151a%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%2224%22 fill=%22%2300f2fe%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>⚡ Minimal Todo</text></svg>"
+      live: "https://todotask00.netlify.app/",
+      img: "assets/todo_mockup.png"
     },
     "tictactoe": {
       title: "Minimax Game Engine (Tic Tac Toe)",
@@ -480,7 +489,7 @@ document.addEventListener("DOMContentLoaded", () => {
       desc: "An unbeatable game board powered by a custom Minimax tree search algorithm. Calculates score branches to select the optimal grid block while maintaining high-fidelity CSS glow visual feedbacks.",
       tech: ["Minimax AI Tree", "CSS Glow Variables", "DOM Manipulation", "Asynchronous state checks"],
       code: "https://github.com/ayush2861/ticktaktoe",
-      live: "https://github.com/ayush2861",
+      live: "https://github.com/ayush4363",
       img: "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%25%22 height=%22100%25%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%2313151a%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%2224%22 fill=%22%238a2be2%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>🎮 Tic Tac Toe AI</text></svg>"
     },
     "wikiclone": {
@@ -489,7 +498,7 @@ document.addEventListener("DOMContentLoaded", () => {
       desc: "A redesign of the Wikipedia search experience. Bridges standard article lookup features with live MediaWiki REST search systems, fetching details on key terms on-the-fly and wrapping them in translucent cards.",
       tech: ["MediaWiki SDK REST API", "Asynchronous Fetching", "CSS Grid systems", "CORS handling"],
       code: "https://github.com/ayush2861/wikipedia2861-main",
-      live: "https://github.com/ayush2861",
+      live: "https://github.com/ayush4363",
       img: "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%25%22 height=%22100%25%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%2313151a%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%2224%22 fill=%22%23ff007f%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>🌐 Wiki Portal Redesign</text></svg>"
     }
   };
