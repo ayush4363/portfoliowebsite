@@ -456,6 +456,15 @@ document.addEventListener("DOMContentLoaded", () => {
       live: "https://ayu-movies.onrender.com/",
       img: "assets/movies_mockup.jpg"
     },
+    "ayumusic": {
+      title: "AYU.music Streaming Platform",
+      category: "Full Stack",
+      desc: "A sleek dark-mode music streaming web application featuring English and Hindi home screen suggestions, curated trending playlists, instant search, library management, and recent play tracking.",
+      tech: ["HTML5", "CSS3", "JavaScript", "Audio Streaming", "Responsive UI"],
+      code: "https://github.com/ayush4363",
+      live: "https://ayu-music.onrender.com/",
+      img: "assets/ayumusic_mockup.jpg"
+    },
     "rukoji-app": {
       title: "Rukoji Android App",
       category: "Android App",
