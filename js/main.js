@@ -626,6 +626,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ease: "power2.in",
       onComplete: () => {
         modal.style.display = "none";
+        gsap.set(".modal-card", { clearProps: "transform,opacity" });
         // Re-enable Lenis Scroll
         lenis.start();
       }
